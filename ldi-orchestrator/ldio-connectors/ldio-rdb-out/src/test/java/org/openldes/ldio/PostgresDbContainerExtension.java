@@ -3,17 +3,17 @@ package org.openldes.ldio;
 import org.junit.jupiter.api.extension.AfterAllCallback;
 import org.junit.jupiter.api.extension.BeforeAllCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
-import org.testcontainers.containers.PostgreSQLContainer;
+import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.containers.startupcheck.MinimumDurationRunningStartupCheckStrategy;
 
 import java.time.Duration;
 
 public class PostgresDbContainerExtension implements BeforeAllCallback, AfterAllCallback {
-    private PostgreSQLContainer<?> postgresqlContainer;
+    private PostgreSQLContainer postgresqlContainer;
 
     @Override
     public void beforeAll(ExtensionContext context) throws Exception {
-        postgresqlContainer = new PostgreSQLContainer<>("postgres:16-alpine")
+        postgresqlContainer = new PostgreSQLContainer("postgres:16-alpine")
                 .withDatabaseName("testdb")
                 .withUsername("test")
                 .withPassword("test")

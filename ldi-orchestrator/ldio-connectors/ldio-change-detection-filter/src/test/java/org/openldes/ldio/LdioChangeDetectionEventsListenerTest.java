@@ -19,7 +19,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.SpyBean;
+import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 import org.springframework.context.ApplicationEventPublisher;
 
 import java.util.Arrays;
@@ -31,7 +31,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 @SpringBootTest(classes = LdioChangeDetectionEventsListenerConfig.class)
 @ExtendWith(value = {MockitoExtension.class})
 class LdioChangeDetectionEventsListenerTest {
-	@SpyBean
+	@MockitoSpyBean
 	private LdioPipelineEventsListener<LdioChangeDetectionFilter> pipelineEventsListener;
 	@Autowired
 	private ApplicationEventPublisher eventPublisher;

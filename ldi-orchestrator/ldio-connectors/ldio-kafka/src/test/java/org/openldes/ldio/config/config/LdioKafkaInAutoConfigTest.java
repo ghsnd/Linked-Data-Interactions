@@ -5,9 +5,12 @@ import org.openldes.ldio.config.KafkaInConfigKeys;
 import org.openldes.ldio.config.LdioKafkaInAutoConfig;
 import org.openldes.ldio.pipeline.creation.valueobjects.ComponentProperties;
 import io.micrometer.observation.ObservationRegistry;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.springframework.context.ApplicationEventPublisher;
-import org.springframework.kafka.test.rule.EmbeddedKafkaRule;
+import org.springframework.kafka.test.EmbeddedKafkaBroker;
+import org.springframework.kafka.test.EmbeddedKafkaKraftBroker;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -22,7 +25,17 @@ class LdioKafkaInAutoConfigTest {
 
 	private ApplicationEventPublisher applicationEventPublisher = mock(ApplicationEventPublisher.class);
 	private static final String TOPIC = "TopicName";
-	public static EmbeddedKafkaRule embeddedKafka = new EmbeddedKafkaRule(1, true, TOPIC);
+	private static final EmbeddedKafkaBroker embeddedKafka = new EmbeddedKafkaKraftBroker(1, 1, TOPIC);
+
+	@BeforeAll
+	static void startBroker() {
+		embeddedKafka.afterPropertiesSet();
+	}
+
+	@AfterAll
+	static void stopBroker() {
+		embeddedKafka.destroy();
+	}
 
 	@Test
 	void shouldThrowExceptionWhenInvalidAuthConfig() {
@@ -64,7 +77,7 @@ class LdioKafkaInAutoConfigTest {
 
 	private Map<String, String> getBasicConfig() {
 		Map<String, String> config = new HashMap<>();
-		config.put(KafkaInConfigKeys.BOOTSTRAP_SERVERS, embeddedKafka.getEmbeddedKafka().getBrokersAsString());
+		config.put(KafkaInConfigKeys.BOOTSTRAP_SERVERS, embeddedKafka.getBrokersAsString());
 		config.put(KafkaInConfigKeys.TOPICS, TOPIC);
 		config.put(ORCHESTRATOR_NAME, "orchestrator.name");
 		return config;

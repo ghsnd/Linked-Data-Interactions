@@ -21,6 +21,14 @@
 
     <dependencyManagement>
         <dependencies>
+            <!-- Declared before rdf4j-bom, which would otherwise import an older junit-bom -->
+            <dependency>
+                <groupId>org.junit</groupId>
+                <artifactId>junit-bom</artifactId>
+                <version>${junit-jupiter.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
             <!-- https://mvnrepository.com/artifact/org.eclipse.rdf4j/rdf4j-bom -->
             <dependency>
                 <groupId>org.eclipse.rdf4j</groupId>

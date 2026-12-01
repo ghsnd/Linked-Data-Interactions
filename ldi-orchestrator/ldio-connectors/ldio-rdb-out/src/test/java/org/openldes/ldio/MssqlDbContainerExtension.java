@@ -3,17 +3,17 @@ package org.openldes.ldio;
 import org.junit.jupiter.api.extension.AfterAllCallback;
 import org.junit.jupiter.api.extension.BeforeAllCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
-import org.testcontainers.containers.MSSQLServerContainer;
+import org.testcontainers.mssqlserver.MSSQLServerContainer;
 import org.testcontainers.containers.startupcheck.MinimumDurationRunningStartupCheckStrategy;
 
 import java.time.Duration;
 
 public class MssqlDbContainerExtension implements BeforeAllCallback, AfterAllCallback {
-    private MSSQLServerContainer<?> mssqlContainer;
+    private MSSQLServerContainer mssqlContainer;
 
     @Override
     public void beforeAll(ExtensionContext context) throws Exception {
-        mssqlContainer = new MSSQLServerContainer<>("mcr.microsoft.com/mssql/server:2022-latest")
+        mssqlContainer = new MSSQLServerContainer("mcr.microsoft.com/mssql/server:2022-latest")
                 .acceptLicense()
                 .withStartupCheckStrategy(new MinimumDurationRunningStartupCheckStrategy(Duration.ofSeconds(5)));
         mssqlContainer.start();

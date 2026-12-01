@@ -11,7 +11,7 @@ import io.cucumber.java.en.When;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.riot.RDFParser;
 import org.junit.After;
-import org.testcontainers.containers.PostgreSQLContainer;
+import org.testcontainers.postgresql.PostgreSQLContainer;
 
 import java.util.HashMap;
 import java.util.List;
@@ -24,7 +24,7 @@ public class LdioChangeDetectionFilterSteps {
 	private static final String PIPELINE_NAME = "my-pipeline";
 	private LdioChangeDetectionFilter ldioChangeDetectionFilter;
 	private LdioVaultTransformer vault;
-	private PostgreSQLContainer<?> postgreSQLContainer;
+	private PostgreSQLContainer postgreSQLContainer;
 
 	@After
 	public void teardown() {
@@ -35,7 +35,7 @@ public class LdioChangeDetectionFilterSteps {
 	}
 
 	private Map<String, String> startPostgresContainer() {
-		postgreSQLContainer = new PostgreSQLContainer<>("postgres:11.1")
+		postgreSQLContainer = new PostgreSQLContainer("postgres:11.1")
 				.withDatabaseName("integration-change-detection-filter-persistence")
 				.withUsername("sa")
 				.withPassword("sa");

@@ -21,7 +21,7 @@ import ldes.client.treenodesupplier.membersuppliers.MemberSupplierImpl;
 import org.apache.jena.riot.Lang;
 import org.junit.After;
 import org.mockito.Mockito;
-import org.testcontainers.containers.PostgreSQLContainer;
+import org.testcontainers.postgresql.PostgreSQLContainer;
 
 import java.util.List;
 import java.util.UUID;
@@ -38,7 +38,7 @@ public class MemberSupplierSteps {
 	private MemberSupplier memberSupplier;
 	private LdesMetaData ldesMetaData;
 	private SuppliedMember suppliedMember;
-	private PostgreSQLContainer<?> postgreSQLContainer;
+	private PostgreSQLContainer postgreSQLContainer;
 	private final Consumer<ClientStatus> clientStatusConsumer = Mockito.mock(Consumer.class);
 
 	// Multi MemberSupplier
@@ -125,7 +125,7 @@ public class MemberSupplierSteps {
 
 	@And("a StatePersistenceStrategy POSTGRES")
 	public LdesClientRepositories aPostgresStatePersistenceStrategy() {
-		postgreSQLContainer = new PostgreSQLContainer<>("postgres:11.1")
+		postgreSQLContainer = new PostgreSQLContainer("postgres:11.1")
 				.withDatabaseName("integration-test-client-persistence")
 				.withUsername("sa")
 				.withPassword("sa");

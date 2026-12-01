@@ -2,17 +2,17 @@ package org.openldes.ldio.config;
 
 import io.cucumber.java.en.Given;
 import org.springframework.kafka.test.EmbeddedKafkaBroker;
+import org.springframework.kafka.test.EmbeddedKafkaKraftBroker;
 
 public class KafkaCommonIntegrationSteps extends KafkaIntegrationTest  {
 	public static String topic;
-	public static final String bootstrapServer = "localhost:9095";
+	public static final String bootstrapServer;
 	private static final EmbeddedKafkaBroker embeddedKafkaBroker;
 	static {
-		embeddedKafkaBroker = new EmbeddedKafkaBroker(1, true, 1);
-		embeddedKafkaBroker
-				.brokerProperty("listeners", "PLAINTEXT://%s".formatted(bootstrapServer))
-				.brokerProperty("port", 9095);
+		// The KRaft broker listens on a random port, so the bootstrap address is only known after startup
+		embeddedKafkaBroker = new EmbeddedKafkaKraftBroker(1, 1);
 		embeddedKafkaBroker.afterPropertiesSet();
+		bootstrapServer = embeddedKafkaBroker.getBrokersAsString();
 	}
 
 	@Given("^I create a topic for my scenario: (.*)$")

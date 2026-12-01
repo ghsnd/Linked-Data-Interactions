@@ -20,7 +20,7 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.ArgumentsProvider;
 import org.junit.jupiter.params.provider.ArgumentsSource;
 import org.opentest4j.AssertionFailedError;
-import org.testcontainers.containers.PostgreSQLContainer;
+import org.testcontainers.postgresql.PostgreSQLContainer;
 
 import java.util.List;
 import java.util.Map;
@@ -42,11 +42,11 @@ class LdesClientProcessorTest {
 
 	private TestRunner testRunner;
 
-	private static PostgreSQLContainer<?> postgreSQLContainer;
+	private static PostgreSQLContainer postgreSQLContainer;
 
 	@BeforeAll
 	static void beforeAll() {
-		postgreSQLContainer = new PostgreSQLContainer<>("postgres:11.1")
+		postgreSQLContainer = new PostgreSQLContainer("postgres:11.1")
 				.withDatabaseName("integration-test-client-persistence")
 				.withUsername("sa")
 				.withPassword("sa");

@@ -11,7 +11,7 @@ import io.cucumber.java.en.When;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.riot.RDFParser;
 import org.junit.After;
-import org.testcontainers.containers.PostgreSQLContainer;
+import org.testcontainers.postgresql.PostgreSQLContainer;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -19,7 +19,7 @@ public class ChangeDetectionFilterSteps {
 	private static final String DATABASE_INSTANCE_NAME = "change-detection-instance-name";
 	private ChangeDetectionFilter changeDetectionFilter;
 	private Model filteredModel;
-	private PostgreSQLContainer<?> postgreSQLContainer;
+	private PostgreSQLContainer postgreSQLContainer;
 
 	@After
 	public void teardown() {
@@ -44,7 +44,7 @@ public class ChangeDetectionFilterSteps {
 
 	@Given("A ChangeDetectionFilter with state persistence strategy POSTGRES")
 	public void aChangeDetectionFilterWithStatePersistenceStrategyPOSTGRES() {
-		postgreSQLContainer = new PostgreSQLContainer<>("postgres:11.1")
+		postgreSQLContainer = new PostgreSQLContainer("postgres:11.1")
 				.withDatabaseName("integration-change-detection-filter-persistence")
 				.withUsername("sa")
 				.withPassword("sa");

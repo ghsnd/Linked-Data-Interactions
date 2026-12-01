@@ -20,7 +20,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.SpyBean;
+import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 import org.springframework.context.ApplicationEventPublisher;
 
 import java.util.Arrays;
@@ -32,7 +32,7 @@ import static org.mockito.Mockito.*;
 @SpringBootTest(classes = LdioRepositoryPipelineEventsListenerConfig.class)
 @ExtendWith(value = {MockitoExtension.class})
 class PipelineEventsListenerTest {
-	@SpyBean
+	@MockitoSpyBean
 	private LdioPipelineEventsListener<LdioRepositorySink> pipelineEventsListener;
 	@Autowired
 	private ApplicationEventPublisher eventPublisher;
